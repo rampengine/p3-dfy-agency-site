@@ -1619,24 +1619,57 @@ ul.ticks.one{grid-template-columns:1fr}
 var sticky=document.getElementById('sticky'), cta=document.querySelector('.hero-cta');
 new IntersectionObserver(function(e){sticky.classList.toggle('show',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(cta);
 </script>
+<!-- Application popup: every "Apply" button on this page opens the GoHighLevel form below. -->
+<style>
+.appmodal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,22,51,.72)}
+.appmodal.on{display:flex}
+.appmodal .box{position:relative;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:22px 18px 14px}
+.appmodal h3{margin:0 34px 4px 0;font:800 clamp(19px,4.6vw,23px)/1.3 Sora,sans-serif;color:var(--navy)}
+.appmodal p{margin:0 0 12px;font:500 14.5px/1.5 Inter,sans-serif;color:var(--muted)}
+.appmodal iframe{display:block;width:100%;height:444px;border:0;border-radius:8px}
+.appmodal .x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:var(--blue-lt);color:var(--navy);font:700 22px/36px Inter,sans-serif;cursor:pointer}
+.appmodal .x:focus-visible{outline:3px solid var(--amber)}
+body.modal-open{overflow:hidden}
+@media (max-width:560px){.appmodal{padding:8px}.appmodal .box{max-height:calc(100vh - 16px);padding:18px 12px 10px}}
+</style>
+<div class="appmodal" id="appmodal" role="dialog" aria-modal="true" aria-labelledby="appmodal-t" aria-hidden="true">
+  <div class="box">
+    <button class="x" type="button" aria-label="Close">&times;</button>
+    <h3 id="appmodal-t">Apply To Launch Your Agency</h3>
+    <p>Enter your details below to start. If it looks like a fit, you'll book your Agency Strategy Call next.</p>
+    <iframe
+      src="https://api.leadconnectorhq.com/widget/form/k9lCcJBpXQLnucqoYRHL"
+      style="width:100%;height:100%;border:none;border-radius:8px"
+      id="inline-k9lCcJBpXQLnucqoYRHL"
+      data-layout="{'id':'INLINE'}"
+      data-trigger-type="alwaysShow"
+      data-trigger-value=""
+      data-activation-type="alwaysActivated"
+      data-activation-value=""
+      data-deactivation-type="neverDeactivate"
+      data-deactivation-value=""
+      data-form-name="Webinar Optin"
+      data-height="444"
+      data-layout-iframe-id="inline-k9lCcJBpXQLnucqoYRHL"
+      data-form-id="k9lCcJBpXQLnucqoYRHL"
+      data-cookie-consent="true"
+      data-cookie-consent-provider="auto"
+      title="Apply To Launch Your Agency"></iframe>
+  </div>
+</div>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
 <script>
-/* Apply buttons open the GoHighLevel popup.
-   In GoHighLevel, add a normal Button element anywhere on this page, set its text to exactly  P3 POPUP
-   and its action to Open Popup, then hide it on desktop and mobile. Every apply button on this page
-   clicks it. Without that button, the apply buttons go to the application page as before. */
 (function(){
-  function trigger(){
-    var sets=['button,a,[role="button"]','.c-button,.btn-wrapper'];
-    for(var s=0;s<sets.length;s++){ var all=document.querySelectorAll(sets[s]);
-      for(var i=0;i<all.length;i++){ if(!all[i].closest('.p3block') && (all[i].textContent||'').trim().toUpperCase()==='P3 POPUP') return all[i]; } }
-    return null;
-  }
+  var m=document.getElementById('appmodal'), last=null;
+  function open(e){ if(e) e.preventDefault(); last=document.activeElement; m.classList.add('on'); m.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); m.querySelector('.x').focus(); }
+  function close(){ m.classList.remove('on'); m.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); if(last&&last.focus) last.focus(); }
   document.addEventListener('click',function(e){
-    var a=e.target.closest && e.target.closest('a[href]'); if(!a) return;
-    var h=a.getAttribute('href'); if(h!=='application.html' && h!=='/dfy-apply') return;
-    var t=trigger(); if(!t) return;
-    e.preventDefault(); t.click();
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+    var h=a.getAttribute('href'); if(h==='application.html'||h==='/dfy-apply') open(e);
   },true);
+  m.querySelector('.x').addEventListener('click',close);
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&m.classList.contains('on')) close(); });
 })();
 </script>
 </body>
