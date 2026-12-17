@@ -535,6 +535,10 @@ ul.ticks.one{grid-template-columns:1fr}
 .vsl .screen.poster small{font:600 13px/1.4 Inter,InterFB,sans-serif;color:#c9d3f0}
 .vsl .screen.poster .ptag{position:absolute;left:12px;top:12px;font:800 10.5px/1 Sora,SoraFB,sans-serif;letter-spacing:1.3px;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:30px;padding:6px 10px}
 .vsl .screen.poster .dur{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font:700 12px/1 Sora,SoraFB,sans-serif;border-radius:5px;padding:5px 7px}
+.vsl .screen.poster{cursor:pointer;overflow:hidden}
+.vsl .screen.poster .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vsl .screen.poster .play{position:relative;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+.vsl .screen.live{display:block;padding:0;background:#000;position:relative;overflow:hidden}
 .sdash{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px rgba(10,22,51,.08);padding:16px 16px 14px;overflow:hidden;text-align:left}
 .sdash:after{content:"SAMPLE DATA";position:absolute;right:-34px;top:16px;transform:rotate(35deg);background:var(--amber);color:var(--navy);font:800 9.5px/1 Sora,SoraFB,sans-serif;letter-spacing:1.4px;padding:5px 40px}
 .sdash h5{margin:0 0 2px;font:700 12.5px/1.3 Inter,InterFB,sans-serif;color:var(--muted)}
@@ -702,8 +706,8 @@ ul.ticks.one{grid-template-columns:1fr}
   <!-- Welcome video -->
   <div class="vsl" style="margin:20px auto 30px">
     <div class="bar">🔊 Step 1: Watch this short welcome video before your call</div>
-    <!-- REPLACE .screen with your welcome video (script in GHL-SETUP.md) -->
-    <div class="screen poster"><span class="ptag">Video coming soon · script ready</span><div class="play"></div><b class="pt">Welcome: What To Expect On Your Agency Strategy Call</b><small>Tap to play</small><span class="dur">1:50</span></div>
+    <div class="screen poster" id="vid-screen" role="button" tabindex="0" aria-label="Play video: Welcome: What To Expect On Your Agency Strategy Call"><img class="pimg" src="https://embed-ssl.wistia.com/deliveries/ec9ffaeb0a83ee1455f9080efb720dfc2912978d.jpg?image_crop_resized=640x360" width="640" height="360" alt="" decoding="async"><div class="play"></div><span class="dur">0:58</span></div>
+    <template id="vid-tpl"><script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/nw3uk1dyco.js" async type="module"></script><style>wistia-player[media-id='nw3uk1dyco']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/nw3uk1dyco/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="nw3uk1dyco" aspect="1.7777777777777777"></wistia-player></template>
   </div>
 
   <div class="cols even">
@@ -863,6 +867,29 @@ if(st&&!isNaN(st)){
   a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Agency Strategy Call with RAMP Digital')+'&dates='+f(st)+'/'+f(en)+'&details='+encodeURIComponent('Join using the link in your confirmation message.');
   a.target='_blank'; a.rel='noopener';
 } else { a.textContent='📅 Check your confirmation email'; a.removeAttribute('href'); }
+</script>
+<script>
+/* Video: the Wistia embed code sits untouched in the template above. It is loaded on the
+   visitor's first interaction (or when they tap play) so it does not slow the page down. */
+(function(){
+  var s=document.getElementById('vid-screen'),t=document.getElementById('vid-tpl'),done=false;
+  if(!s||!t)return;
+  var ev=['pointerdown','pointermove','touchstart','keydown','scroll'];
+  function load(play){
+    if(done)return;done=true;
+    ev.forEach(function(e){removeEventListener(e,idle)});
+    var f=t.content.cloneNode(true),old=f.querySelectorAll('script'),p=f.querySelector('wistia-player');
+    if(play&&p)p.setAttribute('autoplay','');
+    var list=[];
+    old.forEach(function(o){var n=document.createElement('script');for(var i=0;i<o.attributes.length;i++)n.setAttribute(o.attributes[i].name,o.attributes[i].value);list.push(n);o.remove()});
+    s.textContent='';s.className='screen live';s.removeAttribute('role');s.removeAttribute('tabindex');s.removeAttribute('aria-label');
+    s.appendChild(f);list.forEach(function(n){s.appendChild(n)});
+  }
+  function idle(e){if(e&&(e.type==='pointerdown'||e.type==='touchstart')&&s.contains(e.target))return;load(false)}
+  ev.forEach(function(e){addEventListener(e,idle,{passive:true})});
+  s.addEventListener('click',function(){load(true)});
+  s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load(true)}});
+})();
 </script>
 </body>
 </html>
