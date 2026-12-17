@@ -706,15 +706,11 @@ ul.ticks.one{grid-template-columns:1fr}
       <h3>Choose A Time Below 👇</h3>
       <p style="font-size:15px;color:var(--muted);margin:0 0 12px">Please choose a time when you can give the conversation your full attention. Allow about 30 minutes.</p>
       <div class="embed">
-                <!-- ▼▼ GHL CALENDAR EMBED: replace this whole .democal block (and the demo script at the bottom of the page) with your GoHighLevel calendar embed code. Set the calendar's confirmation redirect to booked.html?first_name={{contact.first_name}}&start={{appointment.start_time}} ▼▼ -->
-        <div class="democal" id="democal">
-          <h4>1. Pick a day</h4>
-          <div class="days" id="dc-days"></div>
-          <h4>2. Pick a time</h4>
-          <div class="slots" id="dc-slots"></div>
-          <p class="tz">Times shown in Malaysia time (GMT+8). Calls run on Zoom and last about 30 minutes.</p>
-          <button class="btn" id="dc-go" type="button" disabled><b>Confirm My Strategy Call →</b><em id="dc-sum">Choose a day and time above</em></button>
-        </div>
+        <!-- GoHighLevel calendar, unchanged. It is kept in a template and added as soon as the page has loaded, so it does not slow down the first paint. -->
+        <div id="cal-slot" style="min-height:680px"></div>
+<template id="cal-tpl">
+<iframe src="https://api.leadconnectorhq.com/widget/booking/qkyrJRTihDn5DjpJF69D" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="qkyrJRTihDn5DjpJF69D_1797529325797"></iframe><br><script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+</template>
       </div>
     </div>
 
@@ -769,22 +765,13 @@ ul.ticks.one{grid-template-columns:1fr}
 <script>
 var fn=(new URLSearchParams(location.search).get('first_name')||'').trim().slice(0,30);
 if(fn) document.querySelectorAll('.fname').forEach(function(e){e.textContent=', '+fn});
-/* Demo calendar (mock-up only): delete this block when the GHL calendar embed is in place. */
 (function(){
-  var box=document.getElementById('democal'); if(!box) return;
-  var days=document.getElementById('dc-days'), slots=document.getElementById('dc-slots'), go=document.getElementById('dc-go'), sum=document.getElementById('dc-sum');
-  var times=['10:00','11:30','14:00','15:30','17:00','20:30'], pick={d:null,t:null}, d=new Date(), n=0;
-  function press(wrap,b){wrap.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}
-  function upd(){ if(pick.d&&pick.t){go.disabled=false; sum.textContent=pick.d.toLocaleDateString('en-MY',{weekday:'long',day:'numeric',month:'long'})+' at '+pick.t+' (GMT+8)';} }
-  while(n<8){ d=new Date(d.getTime()+86400000); if(d.getDay()===0||d.getDay()===6) continue; n++;
-    (function(day){ var b=document.createElement('button'); b.type='button'; b.className='d'; b.setAttribute('aria-pressed','false');
-      b.innerHTML='<small>'+day.toLocaleDateString('en-MY',{weekday:'short'})+'</small>'+day.toLocaleDateString('en-MY',{day:'numeric',month:'short'});
-      b.addEventListener('click',function(){pick.d=day;press(days,b);upd()}); days.appendChild(b); })(new Date(d)); }
-  times.forEach(function(t){ var b=document.createElement('button'); b.type='button'; b.className='s'; b.setAttribute('aria-pressed','false'); b.textContent=t;
-    b.addEventListener('click',function(){pick.t=t;press(slots,b);upd()}); slots.appendChild(b); });
-  go.addEventListener('click',function(){ if(!pick.d||!pick.t) return; var p=function(x){return String(x).padStart(2,'0')};
-    var iso=pick.d.getFullYear()+'-'+p(pick.d.getMonth()+1)+'-'+p(pick.d.getDate())+'T'+pick.t+':00+08:00';
-    location.href='booked.html?first_name='+encodeURIComponent(fn)+'&start='+encodeURIComponent(iso); });
+  function loadCal(){
+    var t=document.getElementById('cal-tpl'), s=document.getElementById('cal-slot'); if(s.firstChild) return;
+    s.appendChild(t.content.querySelector('iframe').cloneNode(true));
+    var js=document.createElement('script'); js.type='text/javascript'; js.src=t.content.querySelector('script').src; document.body.appendChild(js);
+  }
+  if(document.readyState==='complete') loadCal(); else addEventListener('load',loadCal);
 })();
 </script>
 </body>
