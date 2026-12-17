@@ -708,88 +708,33 @@ ul.ticks.one{grid-template-columns:1fr}
       <h3>Complete The Short Application Below</h3>
       <p style="font-size:15.5px;color:var(--muted);margin:0 0 18px">It should take approximately <b>2–3 minutes</b>. If your application looks like a potential fit, you'll be able to schedule an <b>Agency Strategy Call</b> with our team. There is no obligation to proceed by submitting an application.</p>
 
-      <!-- Working HTML version of the application with the scoring + routing built in.
-           In GHL you can either: (a) rebuild these questions in a GHL Survey and use the workflow in GHL-SETUP.md, or
-           (b) keep this form and send the answers to GHL with an Inbound Webhook (see SUBMIT_URL below). -->
-      <!-- ▼▼ GHL FORM / SURVEY: to use your GoHighLevel form instead, replace everything from <form … id="appForm"> to </form> with the GHL embed code, and set its redirect to booking.html ▼▼ -->
-      <form class="form" id="appForm" novalidate>
-        <div class="q"><label for="q1"><span class="num">1</span>Full Name</label><input type="text" id="q1" name="full_name" autocomplete="name" required></div>
-        <div class="q"><label for="q2"><span class="num">2</span>Email Address</label><input type="email" id="q2" name="email" autocomplete="email" required></div>
-        <div class="q"><label for="q3"><span class="num">3</span>WhatsApp / Phone Number</label><input type="tel" id="q3" name="phone" autocomplete="tel" required></div>
-        <div class="q"><p class="qt"><span class="num">4</span>Where are you based?</p><div class="row2"><input type="text" name="country" placeholder="Country" autocomplete="country-name" required aria-label="Country"><input type="text" name="city" placeholder="City" autocomplete="address-level2" required aria-label="City"></div></div>
-
-        <div class="q"><p class="qt"><span class="num">5</span>Which best describes your current situation?</p>
-          <label class="opt"><input type="radio" name="situation" value="Business owner" required>Business owner</label>
-          <label class="opt"><input type="radio" name="situation" value="Entrepreneur">Entrepreneur</label>
-          <label class="opt"><input type="radio" name="situation" value="Consultant / Coach">Consultant / Coach</label>
-          <label class="opt"><input type="radio" name="situation" value="Sales professional">Sales professional</label>
-          <label class="opt"><input type="radio" name="situation" value="Corporate professional">Corporate professional</label>
-          <label class="opt"><input type="radio" name="situation" value="Property / Insurance / Financial professional">Property / Insurance / Financial professional</label>
-          <label class="opt"><input type="radio" name="situation" value="Freelancer">Freelancer</label>
-          <label class="opt"><input type="radio" name="situation" value="Existing agency owner">Existing agency owner</label>
-          <label class="opt"><input type="radio" name="situation" value="Currently employed">Currently employed</label>
-          <label class="opt"><input type="radio" name="situation" value="Other">Other</label>
-        </div>
-
-        <div class="q"><label for="q6"><span class="num">6</span>Why are you interested in owning a digital marketing agency?</label><textarea id="q6" name="why" required></textarea></div>
-
-        <div class="q"><p class="qt"><span class="num">7</span>Do you currently have access to business owners or potential clients through your network?</p>
-          <label class="opt"><input type="radio" name="network" value="strong" required>Yes, I have a strong business network</label>
-          <label class="opt"><input type="radio" name="network" value="several">Yes, I know several business owners</label>
-          <label class="opt"><input type="radio" name="network" value="some">Some, but I would also need to generate new opportunities</label>
-          <label class="opt"><input type="radio" name="network" value="none">Not currently, I would primarily rely on marketing/outreach</label>
-        </div>
-
-        <div class="q"><p class="qt"><span class="num">8</span>How would you prefer to generate opportunities for your agency?</p><p class="hint">Select all that apply.</p>
-          <label class="opt"><input type="checkbox" name="channels" value="Network">Existing network</label>
-          <label class="opt"><input type="checkbox" name="channels" value="Referral">Referrals</label>
-          <label class="opt"><input type="checkbox" name="channels" value="Partnership">Business partnerships</label>
-          <label class="opt"><input type="checkbox" name="channels" value="Networking">Networking</label>
-          <label class="opt"><input type="checkbox" name="channels" value="Outreach">LinkedIn / outreach</label>
-          <label class="opt"><input type="checkbox" name="channels" value="Paid Ads">Paid advertising</label>
-          <label class="opt"><input type="checkbox" name="channels" value="Open">I'm open to your recommendations</label>
-        </div>
-
-        <div class="q"><p class="qt"><span class="num">9</span>How involved would you like to be in the business?</p>
-          <label class="opt"><input type="radio" name="involvement" value="Business development only" required>Primarily business development. I'd prefer your team to handle the rest</label>
-          <label class="opt"><input type="radio" name="involvement" value="Sales too">I'd like to be involved in sales as well</label>
-          <label class="opt"><input type="radio" name="involvement" value="Strategy and relationships">I'd like to be involved in strategy and client relationships</label>
-          <label class="opt"><input type="radio" name="involvement" value="Flexible">I'm flexible and would like to discuss the best model</label>
-        </div>
-
-        <div class="q"><p class="qt"><span class="num">10</span>What would you like this business to eventually generate for you each month?</p>
-          <label class="opt"><input type="radio" name="goal" value="RM5,000–RM10,000" required>RM5,000–RM10,000</label>
-          <label class="opt"><input type="radio" name="goal" value="RM10,000–RM20,000">RM10,000–RM20,000</label>
-          <label class="opt"><input type="radio" name="goal" value="RM20,000–RM50,000">RM20,000–RM50,000</label>
-          <label class="opt"><input type="radio" name="goal" value="RM50,000+">RM50,000+</label>
-          <label class="opt"><input type="radio" name="goal" value="Building the business first">I'm more focused on building the business first</label>
-        </div>
-
-        <div class="q"><p class="qt"><span class="num">11</span>If we're both confident this is the right fit, when would you like to launch?</p>
-          <label class="opt"><input type="radio" name="timing" value="now" required>Immediately</label>
-          <label class="opt"><input type="radio" name="timing" value="30d">Within 30 days</label>
-          <label class="opt"><input type="radio" name="timing" value="1-3m">Within 1–3 months</label>
-          <label class="opt"><input type="radio" name="timing" value="research">I'm still researching</label>
-        </div>
-
-        <div class="q" style="border:2px solid var(--amber);background:#fffaf0"><p class="qt"><span class="num">12</span>Launching your agency requires a one-time investment of <b>RM21,900</b> for the complete agency build, infrastructure, systems and launch. If, after speaking with our team, you believe the opportunity is right for you, are you currently in a position to make this investment?</p>
-          <label class="opt"><input type="radio" name="invest" value="A" required>Yes, I'm ready to invest if it's the right fit</label>
-          <label class="opt"><input type="radio" name="invest" value="B">Yes, but I'd like to understand everything first</label>
-          <label class="opt"><input type="radio" name="invest" value="C">I would need a payment plan</label>
-          <label class="opt"><input type="radio" name="invest" value="D">No, I'm not currently in a position to invest RM21,900</label>
-        </div>
-
-        <div class="q"><p class="qt"><span class="num">13</span>What best describes you?</p>
-          <label class="opt"><input type="radio" name="describe" value="A" required>I'm serious about building an agency and ready to create opportunities to grow it.</label>
-          <label class="opt"><input type="radio" name="describe" value="B">I'm interested, but I still need to understand whether this business model is right for me.</label>
-          <label class="opt"><input type="radio" name="describe" value="C">I'm mainly exploring different business opportunities at the moment.</label>
-        </div>
-
-        <label class="opt" style="font-size:14.5px"><input type="checkbox" name="consent" value="yes" required><span>I agree to be contacted by RAMP Digital about my application by email, phone and WhatsApp, as described in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
-        <p class="err" id="err">Please answer every question to continue.</p>
-        <button class="btn" type="submit"><b>Submit My Application →</b><em>Takes about 2–3 minutes</em></button>
-        <p class="secure" style="margin-top:0">Submitting an application does not guarantee acceptance and does not create any financial obligation.</p>
-      </form>
+      <!-- GoHighLevel application form, unchanged. It is kept in a template and added as soon as the page has loaded, so it does not slow down the first paint. -->
+      <div id="appform-slot" style="min-height:1059px"></div>
+<template id="appform-tpl">
+<iframe
+    src="https://api.leadconnectorhq.com/widget/form/d5BmMQRI0dYENMmuFuRb"
+    style="width:100%;height:100%;border:none;border-radius:8px"
+    id="inline-d5BmMQRI0dYENMmuFuRb"
+    data-layout="{'id':'INLINE'}"
+    data-trigger-type="alwaysShow"
+    data-trigger-value=""
+    data-activation-type="alwaysActivated"
+    data-activation-value=""
+    data-deactivation-type="neverDeactivate"
+    data-deactivation-value=""
+    data-form-name="Application Page Form"
+    data-height="1059"
+    data-layout-iframe-id="inline-d5BmMQRI0dYENMmuFuRb"
+    data-form-id="d5BmMQRI0dYENMmuFuRb"
+    data-cookie-consent="true"
+    data-cookie-consent-provider="auto"
+    title="Application Page Form"
+    
+        >
+</iframe>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
+</template>
+      <p class="secure" style="margin-top:14px">Submitting an application does not guarantee acceptance and does not create any financial obligation.</p>
     </div>
 
     <!-- RIGHT: reminder + proof -->
@@ -821,7 +766,7 @@ ul.ticks.one{grid-template-columns:1fr}
   <div class="panel" style="margin-top:24px">
     <h3 class="c">What Happens After You Apply</h3>
     <div class="next3">
-      <div><b>1</b><strong>You apply</strong> by answering 13 quick questions</div>
+      <div><b>1</b><strong>You apply</strong> by completing the short application</div>
       <div><b>2</b><strong>You book</strong> your private Agency Strategy Call</div>
       <div><b>3</b><strong>We decide together</strong> whether to build and operate your agency</div>
     </div>
@@ -836,22 +781,14 @@ ul.ticks.one{grid-template-columns:1fr}
 </footer>
 
 <script>
-/* Qualification is switched OFF for now: every applicant goes to the booking page.
-   (The tier routing to thank-you-nurture.html can be switched on later; see GHL-SETUP.md.) */
-var SUBMIT_URL = ''; // optional: GHL Inbound Webhook URL to store the answers
-var BOOKING_PAGE = 'booking.html';
-document.getElementById('appForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  var f=e.target, err=document.getElementById('err');
-  if(!f.checkValidity()){ err.classList.add('on'); f.reportValidity(); return; }
-  err.classList.remove('on');
-  var d=new FormData(f), payload={};
-  d.forEach(function(val,key){ payload[key]=payload[key]?payload[key]+', '+val:val; });
-  var next=BOOKING_PAGE+'?first_name='+encodeURIComponent((d.get('full_name')||'').trim().split(' ')[0]);
-  var go=function(){ location.href=next; };
-  if(SUBMIT_URL){ fetch(SUBMIT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(go,go); }
-  else go();
-});
+(function(){
+  function loadForm(){
+    var t=document.getElementById('appform-tpl'), s=document.getElementById('appform-slot'); if(s.firstChild) return;
+    s.appendChild(t.content.querySelector('iframe').cloneNode(true));
+    var js=document.createElement('script'); js.src=t.content.querySelector('script').src; document.body.appendChild(js);
+  }
+  if(document.readyState==='complete') loadForm(); else addEventListener('load',loadForm);
+})();
 </script>
 </body>
 </html>
