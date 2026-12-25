@@ -762,6 +762,13 @@ ul.ticks.one{grid-template-columns:1fr}
 .proofshots figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(10,22,51,.08)}
 .proofshots img{width:100%;height:190px;object-fit:cover;object-position:left top;border-bottom:1px solid var(--line)}
 .proofshots figcaption{font:600 13.5px/1.4 Inter,InterFB,sans-serif;color:var(--navy);padding:10px 12px}
+.topproof-h{font:800 clamp(19px,4.6vw,26px)/1.25 Sora,SoraFB,sans-serif;color:var(--navy);text-align:center;margin:34px 0 14px}
+.topproof-h em{font-style:normal;color:var(--blue)}
+.proofshots.topproof{max-width:1000px;margin:0 auto 10px;text-align:left}
+.proofshots.topproof img{height:230px}
+.proofshots.topproof figcaption b{color:var(--blue)}
+.topproof-n{font:500 12.5px/1.5 Inter,InterFB,sans-serif;color:var(--muted);text-align:center;margin:0}
+@media (max-width:620px){.proofshots.topproof img{height:170px}}
 .team .who .fphoto{width:100%;height:auto;aspect-ratio:4/5;max-height:420px;object-fit:cover;object-position:50% 0;background:#fff;border-radius:10px;margin-bottom:10px}
 .trole{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;display:flex;flex-direction:column;gap:5px}
 .trole .ico{font-size:26px;color:var(--blue)}
@@ -920,6 +927,14 @@ ul.ticks.one{grid-template-columns:1fr}
       <div><i>🛠️</i><b>Full-Service</b>Marketing &amp; Technology Team</div>
       <div><i>🌏</i><b>Local + International</b>Client Experience</div>
     </div>
+
+    <!-- Result screenshots -->
+    <p class="topproof-h">Real Results From <em>Our Team's Campaigns</em></p>
+    <div class="proofshots topproof">
+      <figure><img src="https://all.rampdigital.my/wp-content/uploads/2025/12/ss2-1-1024x390.jpg" alt="Ads Manager report showing 16x return on ad spend" loading="lazy" decoding="async" width="1024" height="390"><figcaption><b>16× return on ad spend</b> across 8 campaigns, from Ads Manager</figcaption></figure>
+      <figure><img src="https://all.rampdigital.my/wp-content/uploads/2026/01/ghl-jc-1536x864.png" alt="CRM pipeline and AI workflow we built" loading="lazy" decoding="async" width="1536" height="864"><figcaption><b>50,000+ leads</b> handled by the CRM pipeline and AI follow-up we built for JomCuci DIY</figcaption></figure>
+    </div>
+    <p class="topproof-n">Screenshots from our fulfillment team's client work, not earnings of agency partners.</p>
   </div>
 </section>
 
