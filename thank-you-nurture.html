@@ -514,6 +514,17 @@ ul.ticks.one{grid-template-columns:1fr}
 .results b{display:block;font:800 clamp(22px,5.4vw,28px)/1.1 Sora,SoraFB,sans-serif;color:var(--green)}
 .results span{display:block;font:600 13px/1.35 Inter,InterFB,sans-serif;color:var(--ink);margin:6px 0 4px}
 .results small{font:700 11px Sora,SoraFB,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.btn.wa{background:#1fa855;border-bottom-color:#157a3d;box-shadow:0 10px 24px rgba(31,168,85,.3)}
+.btn.wa:hover{background:#23b85e}
+.btn.wa b,.btn.wa em{color:#fff}
+.btn.wa b{display:flex;align-items:center;justify-content:center;gap:10px}
+.btn.wa .wai{flex:none;width:1.25em;height:1.25em}
+.results.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:760px){.results.four{grid-template-columns:repeat(2,1fr)}}
+.after{list-style:none;margin:0;padding:0;counter-reset:a}
+.after li{counter-increment:a;position:relative;padding:9px 0 9px 42px;font-size:16px;line-height:1.5;border-bottom:1px dashed var(--line)}
+.after li:last-child{border:0}
+.after li:before{content:counter(a);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font:800 13px/28px Sora,SoraFB,sans-serif;text-align:center}
 .next3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
 .next3 div{background:var(--bg);border-radius:8px;padding:12px;font:500 13.5px/1.45 Inter,InterFB,sans-serif;color:var(--ink);text-align:center}
 .next3 b{display:block;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;margin:0 auto 6px;font:800 13px/28px Sora,SoraFB,sans-serif}
@@ -554,70 +565,72 @@ ul.ticks.one{grid-template-columns:1fr}
 <section class="hero" style="padding-bottom:10px">
   <div class="in">
     <p class="hand" style="margin:0">Thank you<span class="fname"></span>!</p>
-    <h1>Thanks For <span>Your Application.</span></h1>
-    <p class="sub">We've received your details.</p>
+    <h1>We've Received <span>Your Application.</span></h1>
+    <p class="sub" style="margin-bottom:24px">Watch this short video to see what our team has delivered for clients. Then <b>message us on WhatsApp</b> and we'll take it from there.</p>
   </div>
 </section>
 
-<div class="wrap" style="padding-top:0;max-width:820px">
-  <div class="panel">
-    <p>Based on your answers, it looks like <b>the timing may not be quite right</b> for us to move forward with an Agency Strategy Call just yet.</p>
-    <p class="hand" style="text-align:left;margin:6px 0 16px">That's completely fine.</p>
-    <p>Launching an agency through this partnership requires a <b>one-time investment of RM21,900</b>, along with a genuine commitment to creating opportunities and growing the business.</p>
-    <p style="margin:0">Rather than asking you to book a call before you're ready, <b>we'll keep you updated</b> with more information about the model, how the agency works and what we're doing with our partners.</p>
+<div class="wrap" style="padding-top:0;max-width:900px">
+  <div class="vsl">
+    <div class="bar">🔊 Watch this first: what our team has delivered</div>
+    <!-- VIDEO: replace this .screen block with the Wistia embed once the video is recorded (script 5) -->
+    <div class="screen poster"><span class="ptag">Video coming soon</span><div class="play"></div><b class="pt">The Results Our Team Has Delivered For Clients</b></div>
   </div>
 
-  <div class="panel" style="margin-top:20px">
-    <h3>While You Wait, Here's What You'll Receive From Us:</h3>
-    <ul class="ok" style="margin:0">
-      <li>A deeper look at how the agency model works, step by step</li>
-      <li>How our team handles sales, fulfillment and client support behind each agency</li>
-      <li>Real campaign examples from our fulfillment team</li>
-      <li>Updates on what we're doing with our agency partners</li>
-    </ul>
-    <p class="secure" style="text-align:left;margin-top:14px">Keep an eye on your email and WhatsApp. Add us to your contacts so our updates don't land in spam.</p>
+  <div class="btnrow" style="max-width:560px;margin:26px auto 0">
+    <a class="btn wa" data-wa href="#whatsapp" target="_blank" rel="noopener"><b><svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1-1.5-.7-2.4-1.3-3.4-3-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"/></svg>Message Us On WhatsApp</b><em>Chat with our team directly</em></a>
+    <p class="secure">We usually reply within one working day.</p>
   </div>
 
-  <div class="panel" style="margin-top:20px">
-    <h3>What The Team Behind Each Agency Has Delivered</h3>
-    <p style="font-size:15.5px;color:var(--muted);margin:0 0 6px">A few results from RAMP Digital's own client work:</p>
-    <div class="results" style="grid-template-columns:repeat(2,1fr)">
-      <div><b>50,000+</b><span>leads generated</span><small>JomCuci DIY</small></div>
-      <div><b>22</b><span>new patients in 30 days</span><small>Dental clinic, KL</small></div>
+  <div class="panel" style="margin-top:34px">
+    <h3 class="c">The Team Behind Every Agency We Launch</h3>
+    <p class="c" style="font-size:15.5px;color:var(--muted);margin:0 0 6px">Results from RAMP Digital's own client work:</p>
+    <div class="results four">
+      <div><b>50,000+</b><span>leads generated, revenue up 208%</span><small>JomCuci DIY</small></div>
+      <div><b>22</b><span>new patients in 30 days, RM41 per lead</span><small>Dental clinic, KL</small></div>
       <div><b>~56</b><span>qualified leads every month</span><small>Mustapha Khoo Group</small></div>
       <div><b>60+</b><span>qualified leads in month 1</span><small>SECFIN Group</small></div>
     </div>
-    <p class="secure" style="text-align:left;margin:8px 0 0">Results from our fulfillment team's marketing work, not earnings results of agency partners.</p>
+    <div class="results four">
+      <div><b>16×</b><span>return on ad spend from 8 campaigns</span><small>Paid ads</small></div>
+      <div><b>18</b><span>customers from 200 idle leads, month 1</span><small>Physio clinic</small></div>
+      <div><b>2×</b><span>revenue in 2.5 months</span><small>Renovation contractor</small></div>
+      <div><b>Top 3</b><span>on Google in 6 weeks, 17 calls</span><small>Cleaning company</small></div>
+      <div><b>+22%</b><span>repeat bookings, 27 reactivated leads</span><small>Aesthetic clinic</small></div>
+      <div><b>15</b><span>bookings in 2 weeks from AI live chat</span><small>Dental clinic</small></div>
+      <div><b>+33%</b><span>foot traffic in 2 months</span><small>Café</small></div>
+      <div><b>−30%</b><span>wasted ad spend</span><small>E-commerce store</small></div>
+    </div>
+    <p class="secure" style="margin:8px 0 0">Results from our fulfillment team's marketing work for clients, not earnings of agency partners.</p>
   </div>
 
   <div class="panel" style="margin-top:20px">
-    <h3>Common Questions</h3>
-    <details><summary>When can I reapply?</summary><p>Whenever your situation changes. There's no waiting period. Use the same application link and we'll review it fresh.</p></details>
-    <details><summary>Is there a payment plan?</summary><p>In some cases, yes. If the investment was the only thing holding you back, reply to our email and tell us what would work for you.</p></details>
-    <details><summary>What can I do in the meantime?</summary><p>Start listing the business owners you already know, and the industries you understand best. That list is the most useful thing to bring to a Strategy Call later.</p></details>
-    <details><summary>How do I stop the updates?</summary><p>Every email has an unsubscribe link, and you can reply STOP on WhatsApp at any time.</p></details>
+    <h3 class="c">What Happens Next</h3>
+    <ol class="after">
+      <li><b>Watch the video</b> above to see how our team works and what it has delivered</li>
+      <li><b>Message us on WhatsApp</b> with any questions about the partnership</li>
+      <li><b>Our team replies</b> and guides you on the best next step for you</li>
+    </ol>
   </div>
 
-  <div class="banner" style="margin:30px 0;border-radius:12px">
-    <p class="big">When The Timing Is Right, <em>You Can Reapply.</em></p>
-    <p class="small">If your circumstances change and you're ready to seriously explore launching your own agency, <b>we'd be happy to take another look at your application.</b></p>
-  </div>
-
-  <div class="btnrow" style="max-width:520px;margin:0 auto">
-    <a class="btn blue" href="index.html"><b>Revisit How The Model Works</b><em>Rewatch the overview any time</em></a>
-    <p class="secure" style="margin-top:12px">Ready now? <a href="application.html"><b>Update your application</b></a></p>
+  <div class="btnrow" style="max-width:560px;margin:30px auto 0">
+    <a class="btn wa" data-wa href="#whatsapp" target="_blank" rel="noopener"><b><svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1-1.5-.7-2.4-1.3-3.4-3-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"/></svg>Message Us On WhatsApp</b><em>Ask us anything about the partnership</em></a>
   </div>
 </div>
 
 <footer>
   <p class="fb">RAMP DIGITAL</p>
   <p>© 2026 RAMP Digital. All rights reserved.</p>
-  <p>This is a business opportunity and results are not guaranteed. Income examples are illustrations, not earnings projections.</p>
+  <p>This is a business opportunity and results are not guaranteed.</p>
   <nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy Policy</a></nav>
 </footer>
 <script>
-var fn=(new URLSearchParams(location.search).get('first_name')||'').trim().slice(0,30);
+var fn=(new URLSearchParams(location.search).get('first_name')||'').replace(/\{\{.*?\}\}/g,'').trim().slice(0,30);
 if(fn) document.querySelectorAll('.fname').forEach(function(e){e.textContent=', '+fn});
+/* WHATSAPP: put the team's WhatsApp number here, digits only with country code, for example 60123456789 */
+var WA_NUMBER='';
+var WA_TEXT='Hi RAMP Digital, I just applied for the agency partnership and would like to know more.';
+document.querySelectorAll('[data-wa]').forEach(function(a){a.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(WA_TEXT)});
 </script>
 </body>
 </html>
