@@ -608,5 +608,44 @@ ul.ticks.one{grid-template-columns:1fr}
 </footer>
 <!-- GoHighLevel external tracking: records page views for workflow triggers -->
 <script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_3e3c37173b47418f806818aa9e896ccf" defer></script>
+<!-- Meta Pixel. It loads after the page has loaded (or on the visitor's first touch), so it does not slow the page down. -->
+<script>
+(function(){
+  var ID='1678644173993397';
+  if(/[?&]notrack\b/.test(location.search))return;
+  var live=location.hostname.replace(/^www\./,'')==='agencylaunchpartners.com';
+  var path=location.pathname.replace(/\.html$/,'').replace(/\/+$/,'')||'/';
+  var n;
+  if(live){
+    n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!window._fbq)window._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+  }else{
+    /* Test copies of the site (localhost, GitHub) record events here and send nothing to Meta. */
+    n=window.fbq=function(){(window.__p3events=window.__p3events||[]).push([].slice.call(arguments))};
+  }
+  function once(key,fn){try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(e){}fn()}
+  fbq('init',ID);
+  fbq('track','PageView');
+  if(path==='/application')once('p3_lead',function(){fbq('track','Lead')});
+  if(path==='/booking')once('p3_applied',function(){fbq('trackCustom','ApplicationSubmitted')});
+  if(path==='/booked')once('p3_booked',function(){fbq('track','Schedule')});
+  if(path==='/welcome')once('p3_purchase',function(){fbq('track','Purchase',{value:21900,currency:'MYR'})});
+  if(path==='/thank-you-nurture')once('p3_nurture',function(){fbq('trackCustom','ApplicationNurture')});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wa]');if(a)fbq('track','Contact')});
+  if(!live)return;
+  var done=false,ev=['pointerdown','touchstart','keydown','scroll'];
+  function load(){
+    if(done)return;done=true;
+    ev.forEach(function(x){removeEventListener(x,load)});
+    var t=document.createElement('script');t.async=true;t.src='https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(t);
+  }
+  ev.forEach(function(x){addEventListener(x,load,{passive:true})});
+  function later(){setTimeout(load,2500)}
+  if(document.readyState==='complete')later();else addEventListener('load',later);
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1678644173993397&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 </body>
 </html>
