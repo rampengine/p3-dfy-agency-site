@@ -796,6 +796,29 @@ if(st&&!isNaN(st)){
 </script>
 <!-- GoHighLevel external tracking: records page views for workflow triggers -->
 <script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_3e3c37173b47418f806818aa9e896ccf" defer></script>
+<!-- Google Tag Manager (GTM-KV6WTXHH). It loads after the page has loaded (or on the visitor's first touch), so it does not slow the page down. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    if(/[?&]notrack\b/.test(location.search))return;
+    if(location.hostname.replace(/^www\./,'')!=='agencylaunchpartners.com')return;
+    var done=false,ev=['pointerdown','touchstart','keydown','scroll'];
+    function load(){
+      if(done)return;done=true;
+      ev.forEach(function(x){removeEventListener(x,load)});
+      gtag('js', new Date());
+      dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+      var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-KV6WTXHH';
+      document.head.appendChild(s);
+    }
+    ev.forEach(function(x){addEventListener(x,load,{passive:true})});
+    function later(){setTimeout(load,2500)}
+    if(document.readyState==='complete')later();else addEventListener('load',later);
+  })();
+</script>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KV6WTXHH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager -->
 <!-- Meta Pixel + Conversions API. Each event is sent twice with the same event ID: once by the Pixel in the browser, and once to /capi.php, which forwards it to Meta from the server. Meta counts the pair as one event. The Pixel script loads after the page has loaded (or on the visitor's first touch), so it does not slow the page down. -->
 <script>
 (function(){
@@ -830,6 +853,9 @@ if(st&&!isNaN(st)){
     var id=Date.now().toString(36)+'.'+Math.random().toString(36).slice(2,12);
     fbq(custom?'trackCustom':'track',name,params||{},{eventID:id});
     relay(name,id);
+    /* The same funnel events, for Google Tag Manager. */
+    var g={Lead:'generate_lead',ApplicationSubmitted:'application_submitted',Schedule:'book_call',Purchase:'purchase',ApplicationNurture:'application_nurture',Contact:'whatsapp_click'}[name];
+    if(g){var d={event:g,event_id:id};if(name==='Purchase'){d.value=21900;d.currency='MYR';d.transaction_id=id}(window.dataLayer=window.dataLayer||[]).push(d)}
   }
   function once(key,fn){try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(e){}fn()}
   fbq('init',ID);
