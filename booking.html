@@ -811,7 +811,7 @@ if(fn) document.querySelectorAll('.fname').forEach(function(e){e.textContent=', 
 </script>
 <!-- GoHighLevel external tracking: records page views for workflow triggers -->
 <script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_3e3c37173b47418f806818aa9e896ccf" defer></script>
-<!-- Meta Pixel. It loads after the page has loaded (or on the visitor's first touch), so it does not slow the page down. -->
+<!-- Meta Pixel + Conversions API. Each event is sent twice with the same event ID: once by the Pixel in the browser, and once to /capi.php, which forwards it to Meta from the server. Meta counts the pair as one event. The Pixel script loads after the page has loaded (or on the visitor's first touch), so it does not slow the page down. -->
 <script>
 (function(){
   var ID='1678644173993397';
@@ -826,15 +826,35 @@ if(fn) document.querySelectorAll('.fname').forEach(function(e){e.textContent=', 
     /* Test copies of the site (localhost, GitHub) record events here and send nothing to Meta. */
     n=window.fbq=function(){(window.__p3events=window.__p3events||[]).push([].slice.call(arguments))};
   }
+  function cookie(k){var m=document.cookie.match('(?:^|; )'+k+'=([^;]*)');return m?m[1]:''}
+  function setCookie(k,v){if(live)document.cookie=k+'='+v+'; path=/; max-age=7776000; domain=.agencylaunchpartners.com; SameSite=Lax'}
+  /* Meta's browser ID and click ID, so the server event can be matched to the same visitor. */
+  var fbp=cookie('_fbp');
+  if(!fbp){fbp='fb.1.'+Date.now()+'.'+Math.floor(1e9+Math.random()*9e9);setCookie('_fbp',fbp)}
+  var fbc=cookie('_fbc'),click=(location.search.match(/[?&]fbclid=([A-Za-z0-9_-]+)/)||[])[1];
+  if(click){fbc='fb.1.'+Date.now()+'.'+click;setCookie('_fbc',fbc)}
+  function relay(name,id){
+    var body=JSON.stringify({event_name:name,event_id:id,event_source_url:location.origin+location.pathname,fbp:fbp,fbc:fbc});
+    if(!live){(window.__p3capi=window.__p3capi||[]).push(JSON.parse(body));return}
+    try{
+      if(navigator.sendBeacon)navigator.sendBeacon('/capi.php',new Blob([body],{type:'application/json'}));
+      else fetch('/capi.php',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true});
+    }catch(e){}
+  }
+  function send(name,params,custom){
+    var id=Date.now().toString(36)+'.'+Math.random().toString(36).slice(2,12);
+    fbq(custom?'trackCustom':'track',name,params||{},{eventID:id});
+    relay(name,id);
+  }
   function once(key,fn){try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(e){}fn()}
   fbq('init',ID);
-  fbq('track','PageView');
-  if(path==='/application')once('p3_lead',function(){fbq('track','Lead')});
-  if(path==='/booking')once('p3_applied',function(){fbq('trackCustom','ApplicationSubmitted')});
-  if(path==='/booked')once('p3_booked',function(){fbq('track','Schedule')});
-  if(path==='/welcome')once('p3_purchase',function(){fbq('track','Purchase',{value:21900,currency:'MYR'})});
-  if(path==='/thank-you-nurture')once('p3_nurture',function(){fbq('trackCustom','ApplicationNurture')});
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wa]');if(a)fbq('track','Contact')});
+  send('PageView');
+  if(path==='/application')once('p3_lead',function(){send('Lead')});
+  if(path==='/booking')once('p3_applied',function(){send('ApplicationSubmitted',null,true)});
+  if(path==='/booked')once('p3_booked',function(){send('Schedule')});
+  if(path==='/welcome')once('p3_purchase',function(){send('Purchase',{value:21900,currency:'MYR'})});
+  if(path==='/thank-you-nurture')once('p3_nurture',function(){send('ApplicationNurture',null,true)});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wa]');if(a)send('Contact')});
   if(!live)return;
   var done=false,ev=['pointerdown','touchstart','keydown','scroll'];
   function load(){
