@@ -18,10 +18,10 @@ $ALLOWED_EVENTS = array('PageView', 'Lead', 'Schedule', 'Purchase', 'Contact', '
 /* Private settings: looked for one folder above the website first, then beside this file. */
 $config = null;
 foreach (array(__DIR__ . '/../capi-config.php', __DIR__ . '/capi-config.php') as $path) {
-    if (is_file($path)) {
+    /* A real settings file is tiny. Anything large is not it (for example a copy of this script), so skip it. */
+    if (is_file($path) && filesize($path) < 2000) {
         $loaded = include $path;
-        if (is_array($loaded)) { $config = $loaded; }
-        break;
+        if (is_array($loaded)) { $config = $loaded; break; }
     }
 }
 $configured = is_array($config) && !empty($config['pixel_id']) && !empty($config['access_token']);
