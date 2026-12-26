@@ -1109,7 +1109,7 @@ if(st&&!isNaN(st)){
   if(path==='/booking')once('p3_applied',function(){send('ApplicationSubmitted',null,true)});
   if(path==='/booked')once('p3_booked',function(){send('Schedule')});
   if(path==='/welcome')once('p3_purchase',function(){send('Purchase',{value:21900,currency:'MYR'})});
-  if(path==='/thank-you-nurture')once('p3_nurture',function(){send('ApplicationNurture',null,true)});
+  if(path==='/nf')once('p3_nurture',function(){send('ApplicationNurture',null,true)});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wa]');if(a)send('Contact')});
   if(!live)return;
   var done=false,ev=['pointerdown','touchstart','keydown','scroll'];
