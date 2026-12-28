@@ -864,6 +864,8 @@ details[open]>:not(summary){animation:v2open .32s ease-out}
 .v2car .tcard{flex:0 0 min(100%,max(264px,calc((100% - 32px)/3)))!important}
 @media (max-width:620px){.v2car .tcard{flex-basis:86%!important}}
 .hero .hand{color:#ffd166}
+.hero .in>.vsl{margin-top:clamp(26px,4vw,40px)}
+.hero .vsl-cap b{color:#fff}
 .v2car,.leftcol,.rightcol,.panel,.sxin>*{min-width:0;max-width:100%}
 .cols>*,.cols>*>*{min-width:0;max-width:100%}
 </style>
@@ -919,23 +921,22 @@ details[open]>:not(summary){animation:v2open .32s ease-out}
   </div>
 </header>
 
-<section class="hero" style="padding-bottom:10px">
+<section class="hero">
   <div class="in">
     <p class="hand" style="margin:0">Good news<span class="fname"></span>!</p>
     <h1>Your Application Looks Like A <span>Potential Fit.</span></h1>
     <p class="sub">Based on your answers, the next step is to schedule a <b>private Agency Strategy Call</b> with our team.</p>
+    <!-- Pre-call video -->
+    <div class="vsl">
+      <div class="bar">🔊 Watch this before you book (under 1 minute)</div>
+      <div class="screen poster" id="vid-screen" role="button" tabindex="0" aria-label="Play video: Before You Book: What This Partnership Really Is"><img class="pimg" src="images/video-book.webp" fetchpriority="high" width="640" height="360" alt="" decoding="async"><div class="play"></div><span class="dur">0:40</span></div>
+      <template id="vid-tpl"><script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/yn8ktvdaf2.js" async type="module"></script><style>wistia-player[media-id='yn8ktvdaf2']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/yn8ktvdaf2/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="yn8ktvdaf2" aspect="1.7777777777777777"></wistia-player></template>
+    </div>
+    <p class="vsl-cap"><b>This isn't a course.</b> If you're accepted, we're actually building and operating the AI agency with you.</p>
   </div>
 </section>
 
-<div class="wrap" style="padding-top:0">
-  <!-- Pre-call video -->
-  <div class="vsl" style="margin-bottom:12px">
-    <div class="bar">🔊 Watch this before you book (under 1 minute)</div>
-    <div class="screen poster" id="vid-screen" role="button" tabindex="0" aria-label="Play video: Before You Book: What This Partnership Really Is"><img class="pimg" src="images/video-book.webp" fetchpriority="high" width="640" height="360" alt="" decoding="async"><div class="play"></div><span class="dur">0:40</span></div>
-    <template id="vid-tpl"><script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/yn8ktvdaf2.js" async type="module"></script><style>wistia-player[media-id='yn8ktvdaf2']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/yn8ktvdaf2/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="yn8ktvdaf2" aspect="1.7777777777777777"></wistia-player></template>
-  </div>
-  <p class="vsl-cap" style="margin-bottom:30px"><b>This isn't a course.</b> If you're accepted, we're actually building and operating the AI agency with you.</p>
-
+<div class="wrap">
   <div class="cols">
     <!-- LEFT: calendar -->
     <div class="leftcol">
@@ -1021,6 +1022,7 @@ if(fn) document.querySelectorAll('.fname').forEach(function(e){e.textContent=', 
     if(done)return;done=true;
     ev.forEach(function(e){removeEventListener(e,idle)});
     var f=t.content.cloneNode(true),old=f.querySelectorAll('script'),p=f.querySelector('wistia-player');
+    if(p)p.setAttribute('rounded-player','0');
     if(play&&p)p.setAttribute('autoplay','');
     var list=[];
     old.forEach(function(o){var n=document.createElement('script');for(var i=0;i<o.attributes.length;i++)n.setAttribute(o.attributes[i].name,o.attributes[i].value);list.push(n);o.remove()});

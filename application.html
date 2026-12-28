@@ -873,6 +873,8 @@ details[open]>:not(summary){animation:v2open .32s ease-out}
 .v2car .tcard{flex:0 0 min(100%,max(264px,calc((100% - 32px)/3)))!important}
 @media (max-width:620px){.v2car .tcard{flex-basis:86%!important}}
 .hero .hand{color:#ffd166}
+.hero .in>.vsl{margin-top:clamp(26px,4vw,40px)}
+.hero .vsl-cap b{color:#fff}
 .v2car,.leftcol,.rightcol,.panel,.sxin>*{min-width:0;max-width:100%}
 .cols>*,.cols>*>*{min-width:0;max-width:100%}
 </style>
@@ -928,22 +930,21 @@ details[open]>:not(summary){animation:v2open .32s ease-out}
   </div>
 </header>
 
-<section class="hero" style="padding-bottom:10px">
+<section class="hero">
   <div class="in">
     <p class="pre">You've seen how the model works.</p>
     <h1>Apply To Launch Your Own <span>AI Digital Marketing Agency</span></h1>
     <p class="sub">Now we'd like to learn a little more about you. We're looking for people who are <b>serious about building their own AI agency</b>, willing to create new business opportunities, and want an experienced team behind them to help with sales, fulfillment and client operations.</p>
+    <div class="vsl">
+      <div class="bar">🔊 Watch this before you apply (under 1 minute)</div>
+      <div class="screen poster" id="vid-screen" role="button" tabindex="0" aria-label="Play video: Before You Apply: Who This Partnership Is For"><img class="pimg" src="images/video-apply-2.webp" fetchpriority="high" width="640" height="360" alt="" decoding="async"><div class="play"></div><span class="dur">0:46</span></div>
+      <template id="vid-tpl"><script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/t9cpvou45q.js" async type="module"></script><style>wistia-player[media-id='t9cpvou45q']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/t9cpvou45q/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="t9cpvou45q" aspect="1.7777777777777777"></wistia-player></template>
+    </div>
+    <p class="vsl-cap"><b>This takes about 2–3 minutes.</b> Answer honestly, so we can see whether the partnership fits you.</p>
   </div>
 </section>
 
-<div class="wrap" style="padding-top:0">
-  <div class="vsl" style="margin-bottom:12px">
-    <div class="bar">🔊 Watch this before you apply (under 1 minute)</div>
-    <div class="screen poster" id="vid-screen" role="button" tabindex="0" aria-label="Play video: Before You Apply: Who This Partnership Is For"><img class="pimg" src="images/video-apply-2.webp" fetchpriority="high" width="640" height="360" alt="" decoding="async"><div class="play"></div><span class="dur">0:46</span></div>
-    <template id="vid-tpl"><script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/t9cpvou45q.js" async type="module"></script><style>wistia-player[media-id='t9cpvou45q']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/t9cpvou45q/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="t9cpvou45q" aspect="1.7777777777777777"></wistia-player></template>
-  </div>
-  <p class="vsl-cap" style="margin-bottom:30px"><b>This takes about 2–3 minutes.</b> Answer honestly, so we can see whether the partnership fits you.</p>
-
+<div class="wrap">
   <div class="cols">
     <!-- LEFT: application -->
     <div class="leftcol">
@@ -1045,6 +1046,7 @@ details[open]>:not(summary){animation:v2open .32s ease-out}
     if(done)return;done=true;
     ev.forEach(function(e){removeEventListener(e,idle)});
     var f=t.content.cloneNode(true),old=f.querySelectorAll('script'),p=f.querySelector('wistia-player');
+    if(p)p.setAttribute('rounded-player','0');
     if(play&&p)p.setAttribute('autoplay','');
     var list=[];
     old.forEach(function(o){var n=document.createElement('script');for(var i=0;i<o.attributes.length;i++)n.setAttribute(o.attributes[i].name,o.attributes[i].value);list.push(n);o.remove()});

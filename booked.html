@@ -860,6 +860,9 @@ details[open]>:not(summary){animation:v2open .32s ease-out}
 .v2car .tcard{flex:0 0 min(100%,max(264px,calc((100% - 32px)/3)))!important}
 @media (max-width:620px){.v2car .tcard{flex-basis:86%!important}}
 .hero .hand{color:#ffd166}
+.hero .in>.appt{margin-top:clamp(26px,4vw,40px);text-align:left}
+.hero .appt-n{color:#9fb0dc!important}
+.hero .in>.vsl{margin-top:clamp(26px,4vw,40px)}
 .v2car,.leftcol,.rightcol,.panel,.sxin>*{min-width:0;max-width:100%}
 .cols>*,.cols>*>*{min-width:0;max-width:100%}
 </style>
@@ -915,29 +918,28 @@ details[open]>:not(summary){animation:v2open .32s ease-out}
   </div>
 </header>
 
-<section class="hero" style="padding-bottom:10px">
+<section class="hero">
   <div class="in">
     <p class="hand" style="margin:0">You're Booked<span class="fname"></span>.</p>
     <h1>Your Agency Strategy Call <span>Has Been Confirmed.</span></h1>
     <p class="sub">We're looking forward to learning more about you, what you're looking to build, and whether the <b>DFY Agency partnership</b> is the right fit. Your call has been reserved specifically for you.</p>
+    <!-- Appointment -->
+    <div class="appt">
+      <div><b id="when">Your call time is in your confirmation message</b><span>Agency Strategy Call · 30 minutes</span></div>
+      <a id="gcal" href="#">📅 Add To Calendar</a>
+    </div>
+    <p class="c appt-n" style="font-size:15.5px;margin-top:-10px">Please allow approximately 30 minutes for the call and join from somewhere you can give the conversation your full attention.</p>
+
+    <!-- Welcome video -->
+    <div class="vsl">
+      <div class="bar">🔊 Step 1: Watch this short welcome video before your call</div>
+      <div class="screen poster" id="vid-screen" role="button" tabindex="0" aria-label="Play video: Welcome: What To Expect On Your Agency Strategy Call"><img class="pimg" src="images/video-booked.webp" fetchpriority="high" width="640" height="360" alt="" decoding="async"><div class="play"></div><span class="dur">0:58</span></div>
+      <template id="vid-tpl"><script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/nw3uk1dyco.js" async type="module"></script><style>wistia-player[media-id='nw3uk1dyco']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/nw3uk1dyco/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="nw3uk1dyco" aspect="1.7777777777777777"></wistia-player></template>
+    </div>
   </div>
 </section>
 
-<div class="wrap" style="padding-top:0">
-  <!-- Appointment -->
-  <div class="appt">
-    <div><b id="when">Your call time is in your confirmation message</b><span>Agency Strategy Call · 30 minutes</span></div>
-    <a id="gcal" href="#">📅 Add To Calendar</a>
-  </div>
-  <p class="c" style="font-size:15.5px;color:var(--muted);margin-top:-10px">Please allow approximately 30 minutes for the call and join from somewhere you can give the conversation your full attention.</p>
-
-  <!-- Welcome video -->
-  <div class="vsl" style="margin:20px auto 30px">
-    <div class="bar">🔊 Step 1: Watch this short welcome video before your call</div>
-    <div class="screen poster" id="vid-screen" role="button" tabindex="0" aria-label="Play video: Welcome: What To Expect On Your Agency Strategy Call"><img class="pimg" src="images/video-booked.webp" fetchpriority="high" width="640" height="360" alt="" decoding="async"><div class="play"></div><span class="dur">0:58</span></div>
-    <template id="vid-tpl"><script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/nw3uk1dyco.js" async type="module"></script><style>wistia-player[media-id='nw3uk1dyco']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/nw3uk1dyco/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="nw3uk1dyco" aspect="1.7777777777777777"></wistia-player></template>
-  </div>
-
+<div class="wrap">
   <div class="cols even">
     <div class="panel">
       <h3>Before Your Call…</h3>
@@ -1006,6 +1008,7 @@ if(st&&!isNaN(st)){
     if(done)return;done=true;
     ev.forEach(function(e){removeEventListener(e,idle)});
     var f=t.content.cloneNode(true),old=f.querySelectorAll('script'),p=f.querySelector('wistia-player');
+    if(p)p.setAttribute('rounded-player','0');
     if(play&&p)p.setAttribute('autoplay','');
     var list=[];
     old.forEach(function(o){var n=document.createElement('script');for(var i=0;i<o.attributes.length;i++)n.setAttribute(o.attributes[i].name,o.attributes[i].value);list.push(n);o.remove()});
