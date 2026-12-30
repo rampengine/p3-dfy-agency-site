@@ -1103,15 +1103,14 @@ details[open]>:not(summary){animation:v2open .32s ease-out}
 .stripe-show{max-width:980px;margin:0 auto;text-align:center;color:white}
 .stripe-show .topproof-h{margin-bottom:8px}
 .stripe-show .stripe-intro{font:500 16px/1.55 Inter,sans-serif;color:#dae2fa;margin:0 auto 20px}
-.stripe-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin:0 0 20px}
-.stripe-grid a{grid-column:span 4;display:flex;flex-direction:column;min-width:0;background:white;border-radius:16px;overflow:hidden;text-decoration:none;color:#111e42}
-.stripe-grid a:nth-last-child(-n+4){grid-column:span 3}
+.stripe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 20px}
+.stripe-grid a{display:flex;flex-direction:column;min-width:0;background:white;border-radius:16px;overflow:hidden;text-decoration:none;color:#111e42}
 .stripe-grid a:focus-visible{outline:4px solid #ffd166;outline-offset:-4px}
 .stripe-grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .stripe-grid span{flex:1;display:grid;place-items:center;padding:12px 8px;background:#eef1fc;font:700 14px/1.4 Inter,sans-serif}
 .stripe-show .topproof-n{color:#bcc8e8}
-@media(max-width:900px){.stripe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stripe-grid a,.stripe-grid a:nth-last-child(-n+4){grid-column:auto}.stripe-grid a:nth-child(7){grid-column:1/-1;width:calc(50% - 8px);justify-self:center}}
-@media(max-width:580px){.stripe-grid{grid-template-columns:minmax(0,1fr)}.stripe-grid a:nth-child(7){width:100%}.stripe-show .stripe-intro{font-size:14px}}
+@media(max-width:900px){.stripe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stripe-grid a:last-child{grid-column:1/-1;width:calc(50% - 8px);justify-self:center}}
+@media(max-width:580px){.stripe-grid{grid-template-columns:minmax(0,1fr)}.stripe-grid a:last-child{width:100%}.stripe-show .stripe-intro{font-size:14px}}
 </style>
 </head>
 <body>
@@ -1190,10 +1189,6 @@ details[open]>:not(summary){animation:v2open .32s ease-out}
         <a href="images/stripe-1.webp" target="_blank" rel="noopener"><img decoding="async" src="images/stripe-1.webp" alt="Stripe gross volume chart, January 2025 to December 2026"><span>RM96,000 gross volume ↗</span></a>
         <a href="images/stripe-2.webp" target="_blank" rel="noopener"><img decoding="async" src="images/stripe-2.webp" alt="Stripe gross volume chart, January 2025 to December 2026"><span>RM52,000 gross volume ↗</span></a>
         <a href="images/stripe-0.webp" target="_blank" rel="noopener"><img decoding="async" src="images/stripe-0.webp" alt="Stripe gross volume chart, January 2025 to December 2026"><span>RM24,000 gross volume ↗</span></a>
-        <a href="images/stripe-10.webp" target="_blank" rel="noopener"><img decoding="async" src="images/stripe-10.webp" alt="Stripe gross volume chart, January 2025 to December 2026"><span>RM96,000 gross volume · alternate chart ↗</span></a>
-        <a href="images/stripe-9.webp" target="_blank" rel="noopener"><img decoding="async" src="images/stripe-9.webp" alt="Stripe gross volume chart, January 2025 to December 2026"><span>RM52,000 gross volume · alternate chart ↗</span></a>
-        <a href="images/stripe-5.webp" target="_blank" rel="noopener"><img decoding="async" src="images/stripe-5.webp" alt="Stripe gross volume chart, January 2025 to December 2026"><span>RM24,000 gross volume · alternate chart ↗</span></a>
-        <a href="images/stripe-11.webp" target="_blank" rel="noopener"><img decoding="async" src="images/stripe-11.webp" alt="Stripe gross volume chart, January 2025 to December 2026"><span>RM45,760 gross volume ↗</span></a>
         <a href="images/stripe-12.webp" target="_blank" rel="noopener"><img decoding="async" src="images/stripe-12.webp" alt="Stripe activity dashboard"><span>20 successful transactions ↗</span></a>
         <a href="images/stripe-3.webp" target="_blank" rel="noopener"><img decoding="async" src="images/stripe-3.webp" alt="Stripe activity dashboard"><span>RM47,568 in earnings ↗</span></a>
         <a href="images/stripe-8.webp" target="_blank" rel="noopener"><img decoding="async" src="images/stripe-8.webp" alt="Stripe payment summary"><span>RM80,525 in successful payments ↗</span></a>
